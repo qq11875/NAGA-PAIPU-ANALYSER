@@ -448,7 +448,7 @@ async function importNaga(url) {
                     }
                 }
 
-                if (state.info?.msg?.type === "chi" || state.info?.msg?.type === "pon" || state.info?.msg?.type === "kan") {
+                if (state.info?.msg?.type === "chi" || state.info?.msg?.type === "pon" || state.info?.msg?.type === "kan" || state.info?.msg?.type === "daiminkan") {
                     const actor = state.info.msg.actor;
                     if (!furoPlayers.includes(actor)) {
                         furoPlayers.push(actor);
@@ -478,10 +478,7 @@ async function importNaga(url) {
             }
 
             for (const dealin_player of dealin_players) {
-                console.log(`Player ${players[dealin_player].name} dealt in with hand ${hands[dealin_player]} and shanten ${getShanten(hands[dealin_player])}`);
                 players[dealin_player].dealin_shanten += getShanten(hands[dealin_player]);
-
-                console.log('\n');
             }
         }
 
@@ -552,7 +549,9 @@ async function importNaga(url) {
     }
 }
 
+const testUrl = "https://naga.dmv.nico/htmls/report_viewer.html?report_id=8959b223068b738b25ee81b6121f37de1b4366ade4e71a3c8c4282ca85d472a3v2_2";
+
 importNaga(
-    "https://naga.dmv.nico/htmls/report_viewer.html?report_id=8959b223068b738b25ee81b6121f37de1b4366ade4e71a3c8c4282ca85d472a3v2_2&tw=2"
+    testUrl
 ).then(console.log);
 
